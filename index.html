@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090A">
+<meta name="color-scheme" content="dark">
+<meta name="format-detection" content="telephone=no">
+<title>AfterDark</title>
+  <script type="module" crossorigin src="./assets/index-4VewdaAa.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-4Ro7tme2.css">
+</head>
+<body>
+
+<template id="wordmark"><h1 aria-label="AfterDark">AFTER<span class="dark">DARK</span><svg class="arrow" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10Q25 7 22 26" stroke-width="2.4"/><path d="M6 10 22 26" stroke-width="1" opacity=".65"/><path d="M3.5 28.5 23.5 8.5" stroke-width="1.8"/><path d="M29.5 2.5 18.6 5.2l8.2 8.2z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 26.5 3.7 22.7M5.5 26.5l3.8 1.8M8 24 6.2 20.2M8 24l3.8 1.8" stroke-width="1.5"/></svg></h1></template>
+
+<!-- 1. Age gate -->
+<section class="screen" id="screen-age" hidden>
+  <div data-wordmark></div>
+  <h2 class="title">AfterDark is for adults</h2>
+  <p class="sub">Enter your date of birth to continue. You must be 18 or older.</p>
+  <label class="field"><span>Date of birth</span><input type="date" id="dob" max="" autocomplete="bday"></label>
+  <p class="err" id="ageErr" hidden></p>
+  <div class="grow"></div>
+  <button class="cta" id="ageGo" disabled>Continue</button>
+</section>
+
+<!-- Under 18: stays blocked on this device -->
+<section class="screen" id="screen-blocked" hidden>
+  <div data-wordmark></div>
+  <h2 class="title">Sorry, AfterDark is only for people 18 and older.</h2>
+  <p class="sub">You can close the app.</p>
+</section>
+
+<!-- 2. Terms -->
+<section class="screen" id="screen-terms" hidden>
+  <div data-wordmark></div>
+  <h2 class="title">Before you start</h2>
+  <p class="sub">AfterDark writes flirty replies for adults 18+. You decide what to send, and you're responsible for it.</p>
+  <ul class="bullets">
+    <li><span><b>Your chats stay on your phone.</b> Screenshots are read on the device. Only the text is sent to our AI provider to write replies, and we don't keep it.</span></li>
+    <li><span><b>Replies you copy help us improve.</b> We save the suggestion you copied, never your chat. You can turn this off in Settings.</span></li>
+    <li><span><b>Consent first.</b> Replies only match the energy they've already shown. Never use it to harass anyone.</span></li>
+    <li><span><b>Report bad replies.</b> Tap ⚑ on any reply that crosses a line.</span></li>
+  </ul>
+  <label class="card check"><input type="checkbox" id="agreeTerms"><span>I agree to the <a href="#" data-link="terms">Terms of Service</a> (EULA) and <a href="#" data-link="privacy">Privacy Policy</a></span></label>
+  <label class="card check"><input type="checkbox" id="agreeAup"><span>I agree to the <a href="#" data-link="aup">Acceptable Use Policy</a></span></label>
+  <div class="grow"></div>
+  <button class="cta" id="termsGo" disabled>Agree and continue</button>
+</section>
+
+<!-- 3. App -->
+<main id="screen-app" hidden>
+  <header>
+    <div data-wordmark></div>
+    <div class="head-right">
+      <button class="credits" id="credits" hidden></button>
+      <button class="icon-btn" id="openSettings" aria-label="Settings"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Mode">
+    <button role="tab" id="tab-replies" aria-selected="true" aria-controls="view-replies">Replies</button>
+    <button role="tab" id="tab-profile" aria-selected="false" aria-controls="view-profile">Profile Review</button>
+    <button role="tab" id="tab-photos" aria-selected="false" aria-controls="view-photos">Photos Review</button>
+  </nav>
+
+  <section id="view-replies" role="tabpanel" aria-labelledby="tab-replies">
+    <!-- All chats -->
+    <div id="chatHome">
+      <label class="drop" id="drop">
+        <input type="file" id="file" accept="image/*,video/*" multiple hidden>
+        <span class="drop-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4m0 0-5 5m5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span>
+        <strong data-drop-title>Upload chat screenshots</strong>
+        <span data-drop-sub>Up to 5 in order, or one screen recording up to 60s. We'll name the chat after your match. Images never leave your phone.</span>
+      </label>
+      <button class="textbtn" id="typeChat">Or type the chat yourself</button>
+      <p class="err" id="homeErr" hidden></p>
+      <h2>Your chats</h2>
+      <div id="chatsEmpty">
+        <div class="card chatrow ghost" aria-hidden="true"><span class="avatar">?</span><span class="who"><b>Your match's name</b><span>Their last message</span></span></div>
+        <p>No chats yet. Each match gets their own chat here, so you can come back, add new screenshots and get replies that fit the whole conversation.</p>
+      </div>
+      <div id="chatList"></div>
+      <p class="meta" id="chatsNote" hidden>Hold a chat to rename it. Saved only on this phone.</p>
+    </div>
+
+    <!-- One chat -->
+    <div id="chatView" hidden>
+      <div class="chathead">
+        <button class="icon-btn" id="chatBack" aria-label="Back to your chats"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 5-7 7 7 7"/></svg></button>
+        <label class="chatname"><input id="chatName" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Chat name"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/></svg></label>
+        <button class="icon-btn" id="chatDelete" aria-label="Delete this chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg></button>
+      </div>
+
+      <div class="card convo">
+        <div class="bubbles" id="bubbles" tabindex="0" role="log" aria-label="Conversation"></div>
+        <div id="editor" hidden>
+          <label class="h" for="chat">The chat (them = Match, you = Me)</label>
+          <textarea id="chat" placeholder="Paste their message, or build the chat:&#10;Match: I bet I can out-drink you&#10;Me: Bold claim"></textarea>
+        </div>
+        <div class="row">
+          <label class="pill addshots" id="dropMore"><input type="file" id="fileMore" accept="image/*,video/*" multiple hidden><span data-drop-title>+ Add screenshots</span></label>
+          <button class="pill" id="editChat">Edit text</button>
+          <span class="addrow" id="addRow" hidden>
+            <button class="pill" data-add="Match: ">+ Them</button>
+            <button class="pill" data-add="Me: ">+ Me</button>
+            <button class="pill" data-add="Context: ">+ Profile</button>
+          </span>
+        </div>
+      </div>
+
+      <details class="card ctx" id="ctxBox">
+        <summary><span class="plus" aria-hidden="true">+</span>Add context<span class="opt" id="ctxState">Optional</span></summary>
+        <div class="body">
+          <p class="note">Only add this if it's absolutely necessary. Most chats don't need it: the AI reads your screenshots first. Use it for things the chat can't show. It's remembered for this match.</p>
+          <textarea id="situation" maxlength="500" placeholder="e.g. Me and my ex broke up and I'm spinning back" aria-label="Context about the situation"></textarea>
+          <small class="count" id="ctxCount">0 / 500</small>
+        </div>
+      </details>
+
+      <div class="vibes" role="group" aria-label="Vibe">
+        <button data-v="playful">Playful</button>
+        <button data-v="bold">Bold</button>
+        <button data-v="spicy">🔥 Spicy</button>
+      </div>
+      <p class="blurb" id="blurb"></p>
+
+      <div class="card goal"><input id="goal" maxlength="200" placeholder="Optional goal, e.g. ask them out thursday" autocomplete="off"></div>
+
+      <button class="cta" id="go">Generate replies</button>
+      <p class="err" id="err" hidden></p>
+      <section id="results" aria-live="polite"></section>
+    </div>
+  </section>
+
+  <section id="view-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+    <p class="lede">Upload your own dating profile. Get a score out of 100, every photo and prompt ranked, and the exact fixes that will get you more likes.</p>
+    <div class="privacy"><span aria-hidden="true">🔒</span><span><b>These photos are sent to the AI to be scored.</b> Unlike chat screenshots, they leave your phone for the review. They aren't saved.</span></div>
+    <label class="drop" id="pdrop">
+      <input type="file" id="pfile" accept="image/*" multiple hidden>
+      <span class="drop-icon" aria-hidden="true"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></svg></span>
+      <strong id="pdropTitle">Add your photos or profile screenshots</strong>
+      <span>Up to 8, in the order they appear on your profile. Screenshots of your prompts work too.</span>
+    </label>
+    <div class="thumbs" id="thumbs"></div>
+    <div class="card goal"><input id="pnotes" maxlength="400" placeholder="Optional: e.g. 31, looking for something serious" autocomplete="off"></div>
+    <button class="cta" id="pgo" disabled>Score my profile</button>
+    <p class="err" id="perr" hidden></p>
+    <section id="presults" aria-live="polite"></section>
+  </section>
+
+  <section id="view-photos" role="tabpanel" aria-labelledby="tab-photos" hidden>
+    <p class="lede">Not sure which photos to use? We find the photos you're in and pick your Top 5 or Top 10 for your dating profile, with a quick fix for each one.</p>
+    <div class="privacy"><span aria-hidden="true">🔒</span><span><b>Face matching runs on your phone.</b> Only your 80 best matches are sent, shrunk to small previews, to be ranked. They aren't saved.</span></div>
+
+    <div class="card fstep" id="fstep1">
+      <div class="fhead"><span class="fnum" aria-hidden="true">1</span><div><strong id="fselfTitle">Add 3–5 selfies</strong><span>So we know which face is yours. Clear face, good light, no sunglasses, just you.</span></div></div>
+      <input type="file" id="fselfies" accept="image/*" multiple hidden>
+      <div class="fslots" id="fselfThumbs"></div>
+    </div>
+
+    <div class="card fstep" id="fstep2">
+      <div class="fhead"><span class="fnum" aria-hidden="true">2</span><div><strong id="fdirTitle">Choose your photos</strong><span id="fdirSub">Pick photos from your camera roll, or a folder of photos. We look through up to 10,000.</span></div></div>
+      <div class="fpicks" id="fdirDrop">
+        <label class="pill fpick">
+          <input type="file" id="froll" multiple accept="image/*" hidden>
+          <span id="frollBtn">Choose from camera roll</span>
+        </label>
+        <label class="pill fpick ghost">
+          <input type="file" id="fdir" multiple webkitdirectory accept="image/*" hidden>
+          <span id="fdirBtn">Choose folder</span>
+        </label>
+      </div>
+      <p class="fnote" id="frollTip">In your photo library, tap Select, then drag your finger across the grid to pick lots of photos at once.</p>
+      <button class="pill ghost fclear" id="fclear" hidden>Start over</button>
+      <div class="fmode" id="fmode" hidden>
+        <div class="vibes" role="group" aria-label="Which photos">
+          <button data-fmode="all" aria-pressed="true">Whole camera roll</button>
+          <button data-fmode="pick" aria-pressed="false">Pick photos</button>
+        </div>
+        <button class="pill fpick" id="fpickBtn" hidden>Choose photos</button>
+      </div>
+      <p class="fnote" id="frollNote" hidden>We'll look through your 10,000 most recent photos when you tap the button below. Screenshots are skipped.</p>
+      <p class="fnote" id="fcapNote" hidden>That's a lot of photos, so we'll scan your 10,000 most recent.</p>
+    </div>
+
+    <div class="card fstep" id="fstep3">
+      <div class="fhead"><span class="fnum" aria-hidden="true">3</span><div><strong>How many picks?</strong><span>Top 5 covers every role. Top 10 gives you backups.</span></div></div>
+      <div class="vibes" role="group" aria-label="How many photos">
+        <button data-top="5" aria-pressed="true">Top 5</button>
+        <button data-top="10" aria-pressed="false">Top 10</button>
+      </div>
+    </div>
+
+    <button class="cta" id="fgo" disabled>Find my best photos</button>
+    <p class="fhint" id="fhint"></p>
+    <div class="card fprog" id="fprog" hidden><div class="fbar"><i id="fbar"></i></div><span id="fprogText"></span><button class="pill ghost" id="fcancel">Cancel</button></div>
+    <p class="err" id="ferr" hidden></p>
+    <section id="fresults" aria-live="polite"></section>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status">Copied!</div>
+
+<!-- Report a reply -->
+<div class="sheet" id="flagSheet">
+  <div class="card">
+    <strong>Report this reply?</strong>
+    <p style="color:var(--dim);font-size:14px;margin:4px 0 6px">It'll be hidden and sent to us for review.</p>
+    <div id="reasons"></div>
+    <button class="pill ghost" data-close style="text-align:center">Cancel</button>
+  </div>
+</div>
+
+<!-- A reply that worked -->
+<div class="sheet" id="winSheet">
+  <div class="card tall">
+    <div class="sheet-head"><strong>Nice. What happened?</strong><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+    <p class="winline" id="winLine"></p>
+    <div id="outcomes" role="group" aria-label="What happened"></div>
+    <div class="card goal"><textarea id="winNote" maxlength="500" rows="2" placeholder="Optional: how did it go? Leave out names." aria-label="How did it go"></textarea></div>
+    <p class="meta">We save this reply, what happened and your note to make suggestions better. Your chat isn't sent. Up to 5 a day.</p>
+    <p class="err" id="winErr" hidden></p>
+    <button class="cta" id="winSend" disabled>Send</button>
+  </div>
+</div>
+
+<!-- Paywall -->
+<div class="sheet" id="paywall">
+  <div class="card tall">
+    <div class="sheet-head"><strong>AfterDark Pro</strong><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+    <p style="color:var(--dim);margin:0 0 14px" id="payWhy">Try everything free, then pick a plan.</p>
+    <ul class="bullets">
+      <li><span><b>Unlimited replies</b> in every vibe</span></li>
+      <li><span><b>Profile Review</b> scores whenever you update your profile</span></li>
+      <li><span><b>Regenerate and adjust</b> as many times as you want</span></li>
+    </ul>
+    <div class="plans" id="plans"></div>
+    <p class="err" id="payErr" hidden></p>
+    <button class="cta" id="buy" disabled>Continue</button>
+    <button class="textbtn" id="restore">Restore Purchases</button>
+    <details class="codebox" id="codeBox" hidden>
+      <summary>Have an access code?</summary>
+      <div class="coderow">
+        <input id="codeInput" autocapitalize="characters" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="AD-XXXX-XXXX-XXXX" maxlength="40" aria-label="Access code">
+        <button class="pill" id="redeem">Redeem</button>
+      </div>
+      <p class="err" id="codeErr" hidden></p>
+    </details>
+    <p class="legal">With a free trial, your Apple ID is charged when the trial ends unless you cancel at least 24 hours before it ends. Without a trial, payment is charged at confirmation. Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Manage or cancel in your App Store account settings.</p>
+    <div class="links"><a href="#" data-link="terms">Terms of Service (EULA)</a><a href="#" data-link="privacy">Privacy Policy</a></div>
+  </div>
+</div>
+
+<!-- Rename a chat (hold it in the list) -->
+<div class="sheet" id="renameSheet">
+  <form class="card" id="renameForm">
+    <div class="sheet-head"><strong>Rename chat</strong><button type="button" class="icon-btn" data-close aria-label="Close">✕</button></div>
+    <div class="card goal"><input id="renameInput" maxlength="40" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Chat name"></div>
+    <button class="cta">Save</button>
+  </form>
+</div>
+
+<!-- Which chat do these screenshots belong to? -->
+<div class="sheet" id="whichChat">
+  <div class="card">
+    <div class="sheet-head"><strong id="whichTitle"></strong><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+    <p class="meta" id="whichWhy"></p>
+    <div id="whichOptions"></div>
+  </div>
+</div>
+
+<!-- Settings -->
+<div class="sheet" id="settings">
+  <div class="card tall">
+    <div class="sheet-head"><strong>Settings</strong><button class="icon-btn" data-close aria-label="Close">✕</button></div>
+    <div class="list">
+      <button id="setPlan">AfterDark Pro <small id="planState"></small></button>
+      <button id="setRestore">Restore Purchases</button>
+      <button id="setCode" hidden>Redeem Access Code</button>
+      <a href="#" data-link="manage">Manage Subscription</a>
+    </div>
+    <div class="list">
+      <button id="setImprove">Save replies I copy <small id="improveState"></small></button>
+    </div>
+    <p class="meta">Helps us improve suggestions. Only the reply is saved, never your chat.</p>
+    <div class="list">
+      <a href="#" data-link="terms">Terms of Service (EULA)</a>
+      <a href="#" data-link="privacy">Privacy Policy</a>
+      <a href="#" data-link="aup">Acceptable Use Policy</a>
+      <a href="#" data-link="support">Contact Support</a>
+    </div>
+    <div class="list">
+      <button class="danger" id="deleteAccount">Delete Account</button>
+    </div>
+    <p class="version" id="version"></p>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AfterDark Support</title>
+<meta name="description" content="The support page for the AfterDark iPhone app, with contact details and answers on restoring purchases, cancelling a subscription, refunds, deleting data and reporting a reply. A help page with questions and answers in a dark layout.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<style>/*
+VOICE: calm, plain, legally careful; nothing salesy.
+IDEA: a well-set legal memo printed on the app's after-dark paper.
+PICTURE: the cupid-arrow wordmark and a summary card that states the deal in a few lines.
+COLOUR and TYPE: near-black plum ground, soft white ink, one AfterDark red; Inter throughout.
+LAYOUT: one 720px reading column, section index row, numbered sections, shared footer.
+*/
+:root{color-scheme:dark;--bg:#0e0b10;--card:#17121a;--ink:#ece7ef;--dim:#a99fae;--line:#2c2431;--red:#e0264a;--todo:#ffd84a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:clamp(24px,5vw,56px) max(5vw,18px) 64px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--red);font-weight:800;letter-spacing:.06em;font-size:15px;text-decoration:none}
+.brand span{color:var(--ink)}
+h1{font-size:clamp(32px,6vw,46px);line-height:1.05;margin:28px 0 8px;text-wrap:balance;letter-spacing:-.01em}
+.meta{color:var(--dim);font-size:14px;margin:0 0 24px}
+.summary{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 22px;margin:0 0 22px}
+.summary h2{font-size:17px;margin:0 0 6px;padding:0;border:0}
+.summary ul{margin:0;padding-left:20px}.summary li{margin:6px 0}
+.notice{border:1px solid var(--red);border-radius:16px;padding:14px 20px;margin:0 0 22px;font-size:15px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 0 14px;margin:0 0 10px;scrollbar-width:thin}
+.scroll a{flex:none;color:var(--dim);text-decoration:none;font-size:14px;border:1px solid var(--line);border-radius:999px;padding:6px 12px;min-height:34px}
+.scroll a:hover,.scroll a:focus-visible{color:var(--ink);border-color:var(--dim)}
+@media(min-width:900px){.scroll{position:sticky;top:0;background:var(--bg);z-index:2;padding-top:10px}}
+h2{font-size:22px;line-height:1.25;margin:40px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+h3{font-size:17px;margin:22px 0 6px}
+p,li{color:var(--ink)}ul,ol{padding-left:22px}li{margin:5px 0}
+a{color:#ff6f8a;text-underline-offset:3px}a:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:4px}
+strong.caps{letter-spacing:.01em}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:14px 0}
+th,td{text-align:left;vertical-align:top;padding:10px 10px 10px 0;border-bottom:1px solid var(--line)}
+th{color:var(--dim);font-weight:600;font-size:13.5px}
+mark.todo{background:var(--todo);color:#141014;border-radius:4px;padding:0 4px;font-weight:700;white-space:nowrap}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin:10px 0}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);font-size:14px}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px}
+footer a{color:var(--ink)}
+@media(max-width:600px){table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim);font-size:12.5px}.stack td:empty{display:none}}
+@media print{body{background:#fff;color:#000}.scroll{display:none}a{color:#000}}</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div class="wrap">
+<a class="brand" href="https://rogelly1.github.io/afterdark-app/legal/support.html"><svg viewBox="0 0 32 32" width="26" height="26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 10Q25 7 22 26" stroke-width="2.4"/><path d="M6 10 22 26" stroke-width="1" opacity=".65"/><path d="M3.5 28.5 23.5 8.5" stroke-width="1.8"/><path d="M29.5 2.5 18.6 5.2l8.2 8.2z" fill="currentColor" stroke-width="1.4"/><path d="M5.5 26.5 3.7 22.7M5.5 26.5l3.8 1.8M8 24 6.2 20.2M8 24l3.8 1.8" stroke-width="1.5"/></svg>AFTER<span>DARK</span></a>
+<h1>Support</h1>
+<p class="meta">Effective December 25, 2026 · AfterDark for iPhone</p>
+<nav class="scroll" aria-label="Sections"><a href="#subscription">Subscriptions and billing</a><a href="#privacy">Privacy and your data</a><a href="#safety">Safety</a><a href="#legal">Legal</a></nav>
+<main>
+<div class="summary">
+<h2>Contact us</h2>
+<p style="margin:0">Email <a href="mailto:afterdarkai.help@gmail.com">afterdarkai.help@gmail.com</a>. We usually reply within 2 business days. Please describe what happened. If it's about a subscription, tell us roughly when you bought it. Never send us your Apple ID password or card details.</p>
+</div>
+
+<h2 id="subscription">Subscriptions and billing</h2>
+<details><summary>How do I cancel my subscription?</summary>
+<p>Apple manages AfterDark subscriptions. On your iPhone, open Settings → tap your name → Subscriptions → AfterDark → Cancel Subscription. You keep Pro until the end of the period you've paid for. Deleting the app or your AfterDark account does <strong>not</strong> cancel a subscription.</p></details>
+<details><summary>How do I get a refund?</summary>
+<p>Apple handles all payments, so refunds are requested from Apple, not from us. Go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>, sign in, choose "Request a refund", and select the AfterDark purchase. Apple decides refunds under its own policies.</p></details>
+<details><summary>I paid but the app still shows the free plan</summary>
+<p>Open AfterDark → Settings → Restore Purchases, while signed in with the Apple ID you used to buy. If Pro still doesn't appear after a few minutes, email us the date of purchase.</p></details>
+<details><summary>I got a new phone</summary>
+<p>Install AfterDark, sign in to the App Store with the same Apple ID, then tap Settings → Restore Purchases.</p></details>
+<details><summary>How does the free trial work?</summary>
+<p>New subscribers get a 3-day free trial through the App Store. You choose a plan when you start it, and you aren't charged until the trial ends. To avoid being charged, cancel at least 24 hours before the trial ends: iPhone Settings → your name → Subscriptions → AfterDark. The trial is one per Apple ID.</p></details>
+
+<h2 id="privacy">Privacy and your data</h2>
+<details><summary>Do you see my conversations?</summary>
+<p>No one at AfterDark reads your chats. Screenshots are read on your phone; only the extracted text is sent to write suggestions, and it isn't stored on our servers. Your saved chats are kept only on your phone. We do save suggested replies you copy (turn this off in Settings) and any "It worked" results you send, to improve suggestions. Profile Review photos are sent to our AI provider to be scored, and aren't stored either. Full details are in the <a href="https://rogelly1.github.io/afterdark-app/legal/privacy.html">Privacy Policy</a>.</p></details>
+<details><summary>How do I delete my account and data?</summary>
+<p>Open AfterDark → Settings → Delete Account and confirm. This deletes your account and usage records from our servers and clears the app's data on your phone, including saved chats. Replies you copied and wins you sent are kept, no longer linked to you, to improve suggestions. To delete one chat, open it and tap the trash icon. Then cancel any subscription in your iPhone's Settings (see above). If you've already deleted the app, email us and we'll help.</p></details>
+
+<h2 id="safety">Safety</h2>
+<details><summary>A suggestion was offensive or inappropriate</summary>
+<p>Tap ⚑ on the reply to report it. We review reports to improve our filters. AI suggestions can be wrong, so always read a reply before you send it.</p></details>
+<details><summary>Why won't the app suggest replies for a conversation?</summary>
+<p>AfterDark blocks conversations that suggest someone may be under 18, or that involve threats, pressure or a crisis. This is deliberate and can't be overridden. Our <a href="https://rogelly1.github.io/afterdark-app/legal/aup.html">Acceptable Use Policy</a> explains the rules.</p></details>
+<details><summary>Someone may be in danger</summary>
+<p>AfterDark is not an emergency service. Contact local emergency services right away. In the US, call 911, or call or text 988 for the Suicide &amp; Crisis Lifeline. Outside the US, find a helpline at <a href="https://findahelpline.com">findahelpline.com</a>.</p></details>
+
+<h2 id="legal">Legal</h2>
+<ul>
+<li><a href="https://rogelly1.github.io/afterdark-app/legal/terms.html">Terms of Service (EULA)</a></li>
+<li><a href="https://rogelly1.github.io/afterdark-app/legal/privacy.html">Privacy Policy</a></li>
+<li><a href="https://rogelly1.github.io/afterdark-app/legal/aup.html">Acceptable Use Policy</a></li>
+</ul>
+<p>AfterDark is operated by Charles Mbakop. AfterDark is for adults 18 and over.</p>
+
+</main>
+<footer>
+<nav aria-label="AfterDark legal pages">
+<a href="https://rogelly1.github.io/afterdark-app/legal/terms.html">Terms of Service</a>
+<a href="https://rogelly1.github.io/afterdark-app/legal/privacy.html">Privacy Policy</a>
+<a href="https://rogelly1.github.io/afterdark-app/legal/aup.html">Acceptable Use Policy</a>
+<a href="https://rogelly1.github.io/afterdark-app/legal/support.html">Support</a>
+</nav>
+<div>© 2026 Charles Mbakop. AfterDark is not affiliated with Apple, Tinder, Hinge, Bumble or any other dating app.</div>
+</footer>
+</div>
+</body>
+</html>
